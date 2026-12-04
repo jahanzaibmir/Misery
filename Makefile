@@ -35,14 +35,14 @@
 CC      = x86_64-w64-mingw32-gcc
 CFLAGS  = -Os -s -Wall -Wextra -fno-stack-protector -fvisibility=hidden -masm=intel -I.
 LIBS    = -ladvapi32 -luser32 -lshell32 -lshlwapi -lntdll -lws2_32 -liphlpapi -lole32 -luuid -lbcrypt -lgdi32 -lcomctl32
-SHELL   = cmd.exe
+SHELL   = /bin/sh
 BUILD_DIR = build
 
 # Root source files 
-SRCS_ROOT   = misery.c misery_config.c defense.c security.c persistence.c utils.c
+SRCS_ROOT   = misery.c misery_config.c defense.c defense_unhook.c security.c persistence.c utils.c
 
 # NCrypt files
-SRCS_NCRYPT = ncrypt/context.c ncrypt/kdf.c ncrypt/cipher.c ncrypt/utils.c
+SRCS_NCRYPT = ncrypt/context.c ncrypt/kdf.c ncrypt/cipher.c ncrypt/utils.c ncrypt/resolver.c ncrypt/syscall.c
 
 # fops files
 SRCS_FOPS   = fops/api.c fops/queue.c fops/worker.c fops/traverse.c fops/fileio.c fops/config.c
@@ -53,7 +53,9 @@ SRCS_GUI    = gui/gui_main.c gui/gui_resources.c gui/gui_window.c gui/gui_decryp
 # All source files
 ALL_SRCS    = $(SRCS_ROOT) $(SRCS_NCRYPT) $(SRCS_FOPS) $(SRCS_GUI)
 ALL_OBJS    = $(ALL_SRCS:.c=.o)
-ALL_HEADERS = misery_config.h crypto.h fileops.h defense.h security.h persistence.h utils.h ransomnote.h \
+ALL_HEADERS = misery_config.h crypto.h fileops.h defense.h defense_unhook.h security.h persistence.h utils.h ransomnote.h \
+              ncrypt/ncrypt_internal.h ncrypt/resolver.h ncrypt/syscall.h ncrypt/strenc.h \
+              fops/fops_internal.h fops/fops_log.h \
               gui/gui_types.h gui/gui_resources.h gui/gui_window.h gui/gui_decrypt.h gui/gui_controls.h gui/gui_utils.h gui/gui_main.h
 
 TARGET      = $(BUILD_DIR)/misery.exe
@@ -62,24 +64,21 @@ all: $(TARGET)
 
  $(TARGET): $(ALL_OBJS) | $(BUILD_DIR)
 > $(CC) $(CFLAGS) -o $@ $(ALL_OBJS) $(LIBS)
-> @echo.
-> @echo Build successful: $(TARGET)
-> @for %%I in ($(TARGET)) do @set /a _sz=%%~zI/1024 & call echo [+] Size: %%_sz%% KB
-> @echo.
+> @echo ""
+> @echo "Build successful: $(TARGET)"
+> @echo "[+] Size: $$(du -k $(TARGET) | cut -f1) KB"
+> @echo ""
 
 %.o: %.c $(ALL_HEADERS)
 > $(CC) $(CFLAGS) -c $< -o $@
 
  $(BUILD_DIR):
-> @mkdir "$(BUILD_DIR)"
+> @mkdir -p "$(BUILD_DIR)"
 
 clean:
-> @echo Cleaning Ransomware
-> @if exist *.o del /f /q *.o
-> @if exist ncrypt\*.o del /f /q ncrypt\*.o
-> @if exist fops\*.o del /f /q fops\*.o
-> @if exist gui\*.o del /f /q gui\*.o
-> @if exist "$(BUILD_DIR)" rmdir /s /q "$(BUILD_DIR)"
-> @echo Ransomware cleaned.
+> @echo "Cleaning Ransomware"
+> @rm -f *.o ncrypt/*.o fops/*.o gui/*.o
+> @rm -rf "$(BUILD_DIR)"
+> @echo "Ransomware cleaned."
 
 .PHONY: all clean

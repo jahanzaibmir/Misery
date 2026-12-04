@@ -46,7 +46,6 @@ typedef struct {
 } CRYPTO_CTX;
 
 
-
 CRYPTO_ERROR InitCrypto(const char *password, size_t passwordLen, BYTE *opt_salt); //hashes password to derive key
 
 /* Raw 256-bit key: uses domain-separated KDF for AES + HMAC keys  */
