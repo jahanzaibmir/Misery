@@ -1,8 +1,5 @@
 # Misery
-Misery is a modular, WinOS based research ransomware created to simulate a fast and sophisticated attack. Built entirely in C, it combines heavy duty, multi threaded AES-256-CBC file encryption with active defense evasion. The project demonstrates how modern threats operate by blinding core Windows security tools like AMSI and ETW to slip past detection. To ensure the attack is effective Misery deletes system shadow backups to prevent file recovery and sets up multi layered persistence using registry hijacks and accessibility backdoors. Finally, after achieving full control over the system, the payload automatically wipes itself from the disk to make forensic analysis as difficult as possible.
-
-
-![Ransomware Demonstration](assets/demonstration.gif)
+Misery is a modular, Windows targeted research ransomware written in pure C that chains multiple attack stages. It avoids static detection by resolving APIs at runtime, executing syscalls directly to bypass security hooks, and encrypting all suspicious strings at compile time. At runtime it patches AMSI and ETW to blind scanning, disables Defender and the firewall, and deletes shadow copies to block file recovery. It establishes persistence through registry hijacks and lock screen accessibility backdoors. The core payload performs multi threaded AES-256-CBC encryption across user directories, drops the decryption key on Desktop. A standalone GUI decryptor is included for file restoration.
 
 ## Requirements
 
