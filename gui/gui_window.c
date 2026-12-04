@@ -11,7 +11,6 @@ without the prior written permission of the copyright owner.
 Unauthorized use, deployment, or duplication is strictly prohibited and may result in legal action.*/
 
 
-
 #include "gui_window.h"
 #include "gui_resources.h"
 #include "gui_controls.h"
