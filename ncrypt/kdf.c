@@ -1,6 +1,3 @@
-
-// kdf.c 
-
 /*Author: Jahanzaib Ashraf Mir
 Kashmir
 CSE GRAD W/S in Cybersecurity
@@ -20,6 +17,7 @@ THIS SOFTWARE IS PROVIDED "AS IS" FOR EDUCATIONAL PURPOSES ONLY.
 The author assumes zero liability and no responsibility for any misuse, damage,
 data loss, or illegal activity resulting from the execution of this code.
 Execution against non-consenting target systems is strictly illegal.*/
+
 #include "ncrypt_internal.h"
 #include <string.h>
 

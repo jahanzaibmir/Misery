@@ -1,6 +1,3 @@
-
-// cipher.c
-
 /*Author: Jahanzaib Ashraf Mir
 Kashmir
 CSE GRAD W/S in Cybersecurity
