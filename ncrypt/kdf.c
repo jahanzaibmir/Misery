@@ -37,11 +37,9 @@ CRYPTO_ERROR NcryptDeriveKeys(HCRYPTPROV hProv,
     const char aesCtx[]  = "misery-aes-key";
     const char hmacCtx[] = "misery-hmac-key";
 
-    //Derive AES-256 key
     if (!CryptCreateHash(hProv, CALG_SHA_256, 0, 0, &hHash)) {
         err = CRYPTO_ERR_KEY_GEN; goto cleanup;
     }
-    // Check all CryptHashData return values to prevent silent key corruption
     if (!CryptHashData(hHash, (BYTE*)aesCtx, (DWORD)strlen(aesCtx), 0) ||
         !CryptHashData(hHash, inputKey, inputLen, 0) ||
         !CryptHashData(hHash, salt, SALT_SIZE, 0)) {

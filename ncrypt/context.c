@@ -21,7 +21,6 @@ Execution against non-consenting target systems is strictly illegal.*/
 #include "ncrypt_internal.h"
 #include <string.h>
 
-// Define the global state here
 CRYPTO_CTX g_nctx = { 0 };
 bool g_ninitialized = false;
 bool g_ncs_initialized = false;
@@ -72,7 +71,6 @@ CRYPTO_ERROR InitCrypto(const char *password, size_t passwordLen, BYTE *opt_salt
         return CRYPTO_ERR_KEY_GEN;
     }
     
-    // F Check CryptHashData returns
     if (!CryptHashData(hHash, (BYTE*)password, (DWORD)passwordLen, 0) ||
         !CryptHashData(hHash, g_nctx.salt, SALT_SIZE, 0)) {
         CryptDestroyHash(hHash);

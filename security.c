@@ -45,7 +45,6 @@ typedef LONG (WINAPI *tRegOpenKeyExA)(
     HKEY, LPCSTR, DWORD, REGSAM, PHKEY);
 typedef LONG (WINAPI *tRegCloseKey)(HKEY);
 
-/* kernel32 */
 typedef DWORD (WINAPI *tGetModuleFileNameA)(HMODULE, LPSTR, DWORD);
 
 

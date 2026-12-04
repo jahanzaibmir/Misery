@@ -18,23 +18,15 @@ The author assumes zero liability and no responsibility for any misuse, damage,
 data loss, or illegal activity resulting from the execution of this code.
 Execution against non-consenting target systems is strictly illegal.*/
 
-#pragma once
 #ifndef SECURITY_H
 #define SECURITY_H
+
 #include <windows.h>
 #include <stdbool.h>
 
-/* 
-windows security disable engine
-  Disables Windows Defender, firewall, and security services
- */
-
-/* Core Functions */
 bool SecurityDisableDefender(void);
 bool SecurityKillSecurityServices(void);
 bool SecurityDisableFirewall(void);
-
-/* Service Management */
 bool SecurityManageService(const char *svcName, bool stop_and_delete);
 
-#endif
+#endif /* SECURITY_H */

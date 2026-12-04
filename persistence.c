@@ -41,7 +41,6 @@ typedef BOOL  (WINAPI *tCreateProcessA)(
 typedef DWORD (WINAPI *tWaitForSingleObject)(HANDLE, DWORD);
 typedef NTSTATUS (NTAPI *tNtClose)(HANDLE);
 
-/* shell32 */
 typedef HRESULT (WINAPI *tSHGetFolderPathA)(HWND, int, HANDLE, DWORD, LPSTR);
 
 
