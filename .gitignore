@@ -1,0 +1,6 @@
+*.o
+*.exe
+*.pem
+build/
+ncrypt/rsa_pubkey_blob.h
+misery.key.enc
